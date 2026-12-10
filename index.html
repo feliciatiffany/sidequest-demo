@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sidequest demo: small adventures around New York</title>
+    <meta name="description" content="Sidequest maps free and cheap things to do in New York. Pick one, go, check in when you get there, and keep a log. Try the demo from anywhere." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="assets/pin.svg" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sidequest demo: small adventures around New York" />
+    <meta property="og:description" content="A map of free and cheap things to do in the city. Pick one, go, check in, keep a log." />
+    <meta property="og:url" content="https://feliciatiffany.github.io/sidequest-demo/" />
+    <meta property="og:image" content="https://feliciatiffany.github.io/sidequest-demo/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Every "Try the demo" button opens the live app at /try: in as a guest who can check in beside any sidequest. -->
+    <header class="top wrap">
+      <a class="brand" href="./" aria-label="Sidequest demo, home">
+        <img src="assets/pin.svg" alt="" width="34" height="30" />
+        <span>Sidequest</span>
+        <span class="tag">Demo</span>
+      </a>
+      <a class="btn btn--quiet btn--sm" href="https://side-questing-pi.vercel.app/try">Try the demo</a>
+    </header>
+
+    <main>
+      <section class="hero wrap" aria-labelledby="title">
+        <div class="hero__text">
+          <h1 id="title">Small adventures around New York</h1>
+          <p class="lead">A free ferry across the harbor, a room filled 22 inches deep with earth, a model of all five boroughs. Sidequest maps free and cheap things to do in the city. Pick one, go, check in when you get there, and keep a log of everywhere you’ve been.</p>
+          <a class="btn btn--main" href="https://side-questing-pi.vercel.app/try">Try the demo</a>
+        </div>
+        <div class="hero__shots">
+          <div class="device device--back"><img src="assets/complete.webp" width="390" height="844" alt="Sidequest complete for Little Island: +30 XP, with Creative and Curiosity going up." /></div>
+          <div class="device device--front"><img src="assets/map.webp" width="390" height="844" alt="The map: a sidequest pin near Union Square, the Map and List switch with filters, and a sidequest card above the nav." /></div>
+        </div>
+      </section>
+
+      <section class="how" aria-labelledby="how">
+        <div class="wrap how__inner">
+          <h2 id="how">How a sidequest goes</h2>
+
+          <div class="step">
+            <div class="step__text">
+              <span class="step__num" aria-hidden="true">1</span>
+              <h3>Pick one near you</h3>
+              <p>The map shows what’s around you, how far it is and what it costs. Swipe the cards and the map follows; open one to see its time, level and cost. Prices and hours come from each place’s own page. When a page doesn’t say, the app says it’s not known.</p>
+            </div>
+            <div class="device"><img src="assets/detail.webp" width="390" height="844" loading="lazy" alt="The Staten Island Ferry’s detail page: photo, time, level, cost and a Let’s go button." /></div>
+          </div>
+
+          <div class="step step--flip">
+            <div class="step__text">
+              <span class="step__num" aria-hidden="true">2</span>
+              <h3>Go, then check in</h3>
+              <p>Check in opens when you’re within 200&nbsp;m of the place. The demo puts you beside whichever sidequest you pick, so you can check in from anywhere.</p>
+            </div>
+            <div class="device"><img src="assets/arrived.webp" width="390" height="844" loading="lazy" alt="The arrived screen at the Staten Island Ferry terminal, with a Check in button." /></div>
+          </div>
+
+          <div class="step">
+            <div class="step__text">
+              <span class="step__num" aria-hidden="true">3</span>
+              <h3>Do the sidequest</h3>
+              <p>Take the main photo, try the side sidequests and unlock tips. Each one adds XP.</p>
+            </div>
+            <div class="device"><img src="assets/here.webp" width="390" height="844" loading="lazy" alt="Little Island’s sidequest screen: the main photo task and two side sidequests with their XP." /></div>
+          </div>
+
+          <div class="step step--flip">
+            <div class="step__text">
+              <span class="step__num" aria-hidden="true">4</span>
+              <h3>Keep your log</h3>
+              <p>Everything you finish lands on your own map of the city and on your profile. You see what you earned, rate it and leave your take for the next person.</p>
+            </div>
+            <div class="device"><img src="assets/journey.webp" width="390" height="844" loading="lazy" alt="The profile journey tab: a plain map of New York with the finished places marked." /></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="know wrap" aria-labelledby="know">
+        <h2 id="know">Good to know before you try it</h2>
+        <ul class="know__list">
+          <li><strong>It’s a demo.</strong> A student design project, still changing. No sign-up needed: you go in as a guest.</li>
+          <li><strong>The places are real.</strong> Prices, hours and facts come from pages you can open in the app.</li>
+          <li><strong>The people are sample data.</strong> Other users, their reviews, XP and badges are made up for testing and marked “(sample)”.</li>
+          <li><strong>It stays on your device.</strong> There’s no server yet, so what you do is saved in this browser only.</li>
+          <li><strong>It’s made for phones.</strong> On a computer it opens in a phone frame; on a phone, add it to your home screen to open it like an app.</li>
+        </ul>
+      </section>
+
+      <section class="cta" aria-labelledby="cta">
+        <div class="wrap cta__inner">
+          <h2 id="cta">Find your next sidequest</h2>
+          <a class="btn btn--main" href="https://side-questing-pi.vercel.app/try">Try the demo</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="creator" aria-labelledby="creator">
+      <div class="wrap creator__inner">
+        <div class="creator__text">
+          <p class="caption">Made by</p>
+          <h2 id="creator">Felicia Tiffany Hertada</h2>
+          <p>BFA Design &amp; Technology student at Parsons School of Design, The New School, in New York. Sidequest is my student design project.</p>
+        </div>
+        <ul class="creator__links" aria-label="Find me online">
+          <li><a class="btn btn--line btn--sm" href="https://fany.me" target="_blank" rel="noreferrer">Portfolio</a></li>
+          <li><a class="btn btn--line btn--sm" href="https://www.linkedin.com/in/feliciatiffanyh/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+          <li><a class="btn btn--line btn--sm" href="https://github.com/feliciatiffany" target="_blank" rel="noreferrer">GitHub</a></li>
+          <li><a class="btn btn--line btn--sm" href="https://linktr.ee/feliciatiffanyh" target="_blank" rel="noreferrer">Linktree</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
