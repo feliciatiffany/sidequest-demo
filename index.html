@@ -20,6 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <script>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <!-- Every "Try the demo" button opens the live app at /try: in as a guest who can check in beside any sidequest. -->
@@ -36,8 +37,11 @@
       <section class="hero wrap" aria-labelledby="title">
         <div class="hero__text">
           <h1 id="title">Small adventures around New York</h1>
-          <p class="lead">A free ferry across the harbor, a room filled 22 inches deep with earth, a model of all five boroughs. Sidequest maps free and cheap things to do in the city. Pick one, go, check in when you get there, and keep a log of everywhere you’ve been.</p>
-          <a class="btn btn--main" href="https://side-questing-pi.vercel.app/try">Try the demo</a>
+          <p class="lead">A free ferry across the harbor, a room filled 22 inches deep with earth, a hum rising from a grate in Times Square. Sidequest maps 22 free and cheap things to do across the five boroughs. Pick one, go, check in when you get there, and keep a log of everywhere you’ve been.</p>
+          <div class="hero__actions">
+            <a class="btn btn--main" href="https://side-questing-pi.vercel.app/try">Try the demo</a>
+            <a class="btn btn--line" href="#story">See how it goes</a>
+          </div>
         </div>
         <div class="hero__shots">
           <div class="device device--back"><img src="assets/complete.webp" width="390" height="844" alt="Sidequest complete for Little Island: +30 XP, with Creative and Curiosity going up." /></div>
@@ -45,55 +49,227 @@
         </div>
       </section>
 
-      <section class="how" aria-labelledby="how">
-        <div class="wrap how__inner">
-          <h2 id="how">How a sidequest goes</h2>
-
-          <div class="step">
-            <div class="step__text">
-              <span class="step__num" aria-hidden="true">1</span>
-              <h3>Pick one near you</h3>
-              <p>The map shows what’s around you, how far it is and what it costs. Swipe the cards and the map follows; open one to see its time, level and cost. Prices and hours come from each place’s own page. When a page doesn’t say, the app says it’s not known.</p>
-            </div>
-            <div class="device"><img src="assets/detail.webp" width="390" height="844" loading="lazy" alt="The Staten Island Ferry’s detail page: photo, time, level, cost and a Let’s go button." /></div>
+      <!-- Who are you? The three people from the user research (FigJam: user profiles and journey maps). -->
+      <section class="who" aria-labelledby="who">
+        <div class="wrap who__inner">
+          <div class="who__head">
+            <p class="eyebrow">From the user research</p>
+            <h2 id="who">Who are you?</h2>
+            <p class="who__lead">The problem isn’t a lack of things to do in New York. It’s knowing what to do, and trusting it’s worth the time. Sidequest was shaped around three people. Pick the one who sounds most like you.</p>
           </div>
 
-          <div class="step step--flip">
-            <div class="step__text">
-              <span class="step__num" aria-hidden="true">2</span>
-              <h3>Go, then check in</h3>
-              <p>Check in opens when you’re within 200&nbsp;m of the place. The demo puts you beside whichever sidequest you pick, so you can check in from anywhere.</p>
-            </div>
-            <div class="device"><img src="assets/arrived.webp" width="390" height="844" loading="lazy" alt="The arrived screen at the Staten Island Ferry terminal, with a Check in button." /></div>
+          <div class="who__tabs" role="tablist" aria-label="Three people Sidequest is for">
+            <button class="who__tab" role="tab" id="tab-tiffany" aria-controls="panel-tiffany" aria-selected="true">
+              <span class="avatar avatar--pop" aria-hidden="true">T</span>
+              <span class="who__tab-text"><strong>The student</strong><span>Short gaps, tight budget</span></span>
+            </button>
+            <button class="who__tab" role="tab" id="tab-maximus" aria-controls="panel-maximus" aria-selected="false" tabindex="-1">
+              <span class="avatar avatar--sky" aria-hidden="true">M</span>
+              <span class="who__tab-text"><strong>The night-shifter</strong><span>Late nights, weekdays off</span></span>
+            </button>
+            <button class="who__tab" role="tab" id="tab-teresa" aria-controls="panel-teresa" aria-selected="false" tabindex="-1">
+              <span class="avatar avatar--teal" aria-hidden="true">T</span>
+              <span class="who__tab-text"><strong>The creator</strong><span>Always hunting the next find</span></span>
+            </button>
           </div>
 
-          <div class="step">
-            <div class="step__text">
-              <span class="step__num" aria-hidden="true">3</span>
-              <h3>Do the sidequest</h3>
-              <p>Take the main photo, try the side sidequests and unlock tips. Each one adds XP.</p>
+          <article class="persona" role="tabpanel" id="panel-tiffany" aria-labelledby="tab-tiffany">
+            <div class="persona__intro">
+              <p class="persona__meta">Tiffany · 22 · design student</p>
+              <blockquote class="persona__quote">“Will it actually be fun, or will it disappoint me? Is it worth the money?”</blockquote>
+              <p>Three years in New York and she’s done the well-known spots. She still loves going out between classes and her part-time job, but new things are often too expensive for a student budget.</p>
+              <dl class="persona__facts">
+                <div><dt>Free time</dt><dd>Short gaps between classes, weekend evenings</dd></div>
+                <div><dt>Budget</dt><dd>Tight</dd></div>
+              </dl>
             </div>
-            <div class="device"><img src="assets/here.webp" width="390" height="844" loading="lazy" alt="Little Island’s sidequest screen: the main photo task and two side sidequests with their XP." /></div>
+            <div class="persona__cols">
+              <div class="persona__col">
+                <h3>What gets in the way</h3>
+                <ul class="dash">
+                  <li>The same recommendations everywhere</li>
+                  <li>Hidden costs</li>
+                  <li>Places that look better online than in real life</li>
+                  <li>Planning that takes longer than the outing</li>
+                </ul>
+              </div>
+              <div class="persona__col persona__col--fix">
+                <h3>What Sidequest does</h3>
+                <ul class="check">
+                  <li>Every card shows the cost and the time it takes, from the place’s own page</li>
+                  <li>Free and Under an hour filters for the gap between classes</li>
+                  <li>Real photos and tips from friends in the feed</li>
+                  <li>A log and a map of everywhere she’s been, so the city keeps feeling new</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="persona" role="tabpanel" id="panel-maximus" aria-labelledby="tab-maximus" hidden>
+            <div class="persona__intro">
+              <p class="persona__meta">Maximus · 35 · restaurant manager</p>
+              <blockquote class="persona__quote">“Is this worth my one night off? Is there anything happening at 11pm on a Tuesday?”</blockquote>
+              <p>He worked his way up from server, and now the dining room fills his whole week. He knows the city’s food scene and little else, and he wants to meet people outside the industry.</p>
+              <dl class="persona__facts">
+                <div><dt>Free time</dt><dd>After 11pm, and weekdays off</dd></div>
+                <div><dt>Budget</dt><dd>Comfortable, but time is scarce</dd></div>
+              </dl>
+            </div>
+            <div class="persona__cols">
+              <div class="persona__col">
+                <h3>What gets in the way</h3>
+                <ul class="dash">
+                  <li>Most ideas assume a free Friday or Saturday night</li>
+                  <li>Too many options, no way to tell real from hyped</li>
+                  <li>Going alone feels awkward</li>
+                  <li>After managing all day, planning feels like more work</li>
+                </ul>
+              </div>
+              <div class="persona__col persona__col--fix">
+                <h3>What Sidequest does</h3>
+                <ul class="check">
+                  <li>An Open now filter, with hours from each place’s own page</li>
+                  <li>No booking and no group chat: pick one, go, check in</li>
+                  <li>Tasks at the place give going alone a point</li>
+                  <li>Brave, Curiosity and Creative grow as he steps out of his routine</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="persona" role="tabpanel" id="panel-teresa" aria-labelledby="tab-teresa" hidden>
+            <div class="persona__intro">
+              <p class="persona__meta">Teresa · 45 · New York content creator</p>
+              <blockquote class="persona__quote">“Has anyone covered this already? What’s the story behind this place?”</blockquote>
+              <p>Her audience rewards niche, surprising finds over the usual lists. The hardest part isn’t filming, it’s finding what to film, and her free time is her work.</p>
+              <dl class="persona__facts">
+                <div><dt>Free time</dt><dd>Several shoots a week</dd></div>
+                <div><dt>Budget</dt><dd>Flexible, some outings sponsored</dd></div>
+              </dl>
+            </div>
+            <div class="persona__cols">
+              <div class="persona__col">
+                <h3>What gets in the way</h3>
+                <ul class="dash">
+                  <li>Ideas scattered across screenshots, notes and saved posts</li>
+                  <li>Trends get copied fast and lists are generic</li>
+                  <li>Scouting takes hours with no guarantee</li>
+                  <li>No credit for the spots she finds</li>
+                </ul>
+              </div>
+              <div class="persona__col persona__col--fix">
+                <h3>What Sidequest does</h3>
+                <ul class="check">
+                  <li>Odd, niche places: Dream House, the City Reliquary, the Times Square hum</li>
+                  <li>Tips with their sources, ready to use in a caption</li>
+                  <li>Save sidequests to one list in her profile</li>
+                  <li>Add her own sidequest for other people to find</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <div class="heard">
+            <h3 class="heard__title">What made it hard, for all three</h3>
+            <ul class="heard__list">
+              <li><strong>Scattered</strong><span>Ideas live across TikTok, Instagram, Reddit, group chats and notes.</span></li>
+              <li><strong>Hard to trust</strong><span>It’s hard to tell what’s real and worth it from what’s hyped or out of date.</span></li>
+              <li><strong>Not personal</strong><span>Suggestions don’t fit each person’s budget, schedule or comfort level.</span></li>
+              <li><strong>Too much effort</strong><span>Deciding takes more energy than the outing, so saved ideas rarely become plans.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- How a sidequest goes: a scrolly story. The phone stays put while Maximus's Tuesday scrolls past. -->
+      <section class="story" id="story" aria-labelledby="story-title">
+        <div class="wrap story__head">
+          <p class="eyebrow eyebrow--dark">How a sidequest goes</p>
+          <h2 id="story-title">One Tuesday off</h2>
+          <p class="story__lead">Follow Maximus through his day off, from a blank afternoon to two new pins on his map.</p>
+        </div>
+
+        <div class="wrap story__grid">
+          <div class="story__stage" aria-hidden="true">
+            <div class="story__clock"><span class="story__clock-dot"></span><span data-clock>Tuesday, 2:40 pm</span></div>
+            <div class="device device--story">
+              <img class="is-on" src="assets/map.webp" width="390" height="844" alt="" />
+              <img src="assets/detail.webp" width="390" height="844" alt="" loading="lazy" />
+              <img src="assets/arrived.webp" width="390" height="844" alt="" loading="lazy" />
+              <img src="assets/here.webp" width="390" height="844" alt="" loading="lazy" />
+              <img src="assets/complete.webp" width="390" height="844" alt="" loading="lazy" />
+              <img src="assets/journey.webp" width="390" height="844" alt="" loading="lazy" />
+            </div>
+            <ol class="story__dots"><li class="is-on"></li><li></li><li></li><li></li><li></li><li></li></ol>
           </div>
 
-          <div class="step step--flip">
-            <div class="step__text">
-              <span class="step__num" aria-hidden="true">4</span>
-              <h3>Keep your log</h3>
-              <p>Everything you finish lands on your own map of the city and on your profile. You see what you earned, rate it and leave your take for the next person.</p>
-            </div>
-            <div class="device"><img src="assets/journey.webp" width="390" height="844" loading="lazy" alt="The profile journey tab: a plain map of New York with the finished places marked." /></div>
-          </div>
+          <ol class="story__beats">
+            <li class="beat is-on" data-shot="0" data-clock="Tuesday, 2:40 pm">
+              <div class="beat__card">
+                <p class="beat__time">Tuesday, 2:40 pm</p>
+                <h3>His one day off. Everyone he knows is at work.</h3>
+                <p>Most things to do happen on Friday and Saturday nights, when he’s running the dining room. And after managing details all week, he doesn’t want to plan his free time too. He opens Sidequest.</p>
+                <p class="beat__app"><span>In the app</span>The map shows what’s around him, how far it is and what it costs. Filters: Free, Under an hour, Open now, Level and Theme.</p>
+                <img class="beat__shot" src="assets/map.webp" width="390" height="844" loading="lazy" alt="The map: a sidequest pin near Union Square, the Map and List switch with filters, and a sidequest card above the nav." />
+              </div>
+            </li>
+            <li class="beat" data-shot="1" data-clock="Tuesday, 2:46 pm">
+              <div class="beat__card">
+                <p class="beat__time">2:46 pm</p>
+                <h3>Free, 25 minutes, runs every day.</h3>
+                <p>He swipes the cards and the map follows. The Staten Island Ferry: NYC DOT says the ride is free and takes about 25 minutes each way. That’s the whole decision.</p>
+                <p class="beat__app"><span>In the app</span>Prices and hours come from each place’s own page, linked on the detail screen. When a page doesn’t say, the app says it’s not known instead of guessing.</p>
+                <img class="beat__shot" src="assets/detail.webp" width="390" height="844" loading="lazy" alt="The Staten Island Ferry’s detail page: photo, time, level, cost and a Let’s go button." />
+              </div>
+            </li>
+            <li class="beat" data-shot="2" data-clock="Tuesday, 3:20 pm">
+              <div class="beat__card">
+                <p class="beat__time">3:20 pm</p>
+                <h3>Whitehall Terminal. Check in opens.</h3>
+                <p>No booking, no group chat, nobody to wait for. He walks on, takes the back deck and watches the skyline shrink behind him.</p>
+                <p class="beat__app"><span>In the app</span>Check in opens within 200&nbsp;m of the place. The demo puts you beside whichever sidequest you pick, so you can check in from anywhere.</p>
+                <img class="beat__shot" src="assets/arrived.webp" width="390" height="844" loading="lazy" alt="The arrived screen at the Staten Island Ferry terminal, with a Check in button." />
+              </div>
+            </li>
+            <li class="beat" data-shot="3" data-clock="Tuesday, 5:05 pm">
+              <div class="beat__card">
+                <p class="beat__time">5:05 pm</p>
+                <h3>One more before dark.</h3>
+                <p>Back in Manhattan, he walks to Little Island. Going alone used to feel awkward. Here there’s something to do the moment he arrives.</p>
+                <p class="beat__app"><span>In the app</span>Take the main photo, try the side sidequests and unlock tips. Each one adds XP.</p>
+                <img class="beat__shot" src="assets/here.webp" width="390" height="844" loading="lazy" alt="Little Island’s sidequest screen: the main photo task and two side sidequests with their XP." />
+              </div>
+            </li>
+            <li class="beat" data-shot="4" data-clock="Tuesday, 5:40 pm">
+              <div class="beat__card">
+                <p class="beat__time">5:40 pm</p>
+                <h3>+30 XP. Creative and Curiosity go up.</h3>
+                <p>He rates it and leaves his take for the next person who wonders if it’s worth their night off.</p>
+                <p class="beat__app"><span>In the app</span>XP builds levels and three traits, Curiosity, Brave and Creative. Badges mark moments like your first sidequest and your first free one.</p>
+                <img class="beat__shot" src="assets/complete.webp" width="390" height="844" loading="lazy" alt="Sidequest complete for Little Island: +30 XP, with Creative and Curiosity going up." />
+              </div>
+            </li>
+            <li class="beat" data-shot="5" data-clock="That night">
+              <div class="beat__card">
+                <p class="beat__time">That night</p>
+                <h3>Two new pins on his map of the city.</h3>
+                <p>Not just another week of work. Next Tuesday, something stranger: the hum rising from a grate in Times Square.</p>
+                <p class="beat__app"><span>In the app</span>Everything you finish lands on your own map of New York and your profile. Friends see it in the feed, and a weekly ranking shows who explored most.</p>
+                <img class="beat__shot" src="assets/journey.webp" width="390" height="844" loading="lazy" alt="The profile journey tab: a plain map of New York with the finished places marked." />
+                <a class="btn btn--main beat__cta" href="https://side-questing-pi.vercel.app/try">Your turn: try the demo</a>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 
       <section class="know wrap" aria-labelledby="know">
         <h2 id="know">Good to know before you try it</h2>
         <ul class="know__list">
-          <li><strong>It’s a demo.</strong> A student design project, still changing. No sign-up needed: you go in as a guest.</li>
-          <li><strong>The places are real.</strong> Prices, hours and facts come from pages you can open in the app.</li>
-          <li><strong>The people are sample data.</strong> Other users, their reviews, XP and badges are made up for testing and marked “(sample)”.</li>
-          <li><strong>It stays on your device.</strong> There’s no server yet, so what you do is saved in this browser only.</li>
+          <li><strong>It’s a demo.</strong> A student design project, still changing. No sign-up needed: choose Continue as guest.</li>
+          <li><strong>The places are real.</strong> 22 sidequests across the five boroughs. Prices, hours and facts come from pages you can open in the app.</li>
+          <li><strong>The people are sample data.</strong> Other users, their posts, reviews, XP, badges and the ranking are made up for testing and marked “(sample)”.</li>
+          <li><strong>It stays on your device.</strong> There’s no server yet, so what you do, including sidequests you add, is saved in this browser only.</li>
           <li><strong>It’s made for phones.</strong> On a computer it opens in a phone frame; on a phone, add it to your home screen to open it like an app.</li>
         </ul>
       </section>
@@ -121,5 +297,7 @@
         </ul>
       </div>
     </footer>
+
+    <script src="site.js" defer></script>
   </body>
 </html>

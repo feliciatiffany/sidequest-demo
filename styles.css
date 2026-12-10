@@ -14,6 +14,16 @@
   --sq-on-surface: #1c1917;
   --sq-on-surface-variant: #57534e;
   --sq-outline-variant: #e3e1de;
+  --sq-primary-container: #ffd3b0;
+  --sq-primary-soft: #fff1e6;
+  --sq-pop-container: #ffd6e2;
+  --sq-sky-container: #d3ecff;
+  --sq-secondary-container: #b5f5ec;
+  /* On the dark story section. */
+  --sq-primary-bright: #ff8a4c;
+  --sq-on-inverse-variant: #c9c4bf;
+  --sq-inverse-line: #45403d;
+  --sq-inverse-card: #2f2b29;
   --gutter: 24px;
 }
 
@@ -37,7 +47,7 @@ body {
 
 h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
 p { margin: 0; }
-ul { margin: 0; padding: 0; list-style: none; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 2px solid var(--sq-on-surface); outline-offset: 3px; border-radius: 999px; }
@@ -96,26 +106,173 @@ a:focus-visible { outline: 2px solid var(--sq-on-surface); outline-offset: 3px; 
 .device--front { position: relative; z-index: 1; width: 260px; }
 .device--back { display: none; }
 
-/* How a sidequest goes */
-.how { background: var(--sq-surface-container-low); padding: 80px 0; }
-.how__inner { display: flex; flex-direction: column; gap: 64px; }
-.how h2, .know h2 { font-size: 28px; line-height: 1.3; }
-.step { display: flex; flex-direction: column; align-items: center; gap: 32px; }
-.step__text { display: flex; flex: 1; flex-direction: column; gap: 12px; max-width: 30rem; }
-.step__num {
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.eyebrow { font-size: 13px; font-weight: 600; color: var(--sq-primary); }
+.eyebrow--dark { color: var(--sq-primary-container); }
+.who h2, .story h2, .know h2 { font-size: 28px; line-height: 1.3; }
+
+/* Who are you? */
+.who { background: var(--sq-surface-container-low); padding: 80px 0; }
+.who__inner { display: flex; flex-direction: column; gap: 32px; }
+.who__head { display: flex; flex-direction: column; gap: 12px; max-width: 40rem; }
+.who__lead { color: var(--sq-on-surface-variant); font-size: 17px; line-height: 1.65; }
+
+.who__tabs { display: grid; gap: 8px; }
+.who__tab {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  background: var(--sq-inverse-surface);
-  color: var(--sq-surface);
-  font-size: 15px;
-  font-weight: 600;
+  gap: 12px;
+  padding: 12px 16px 12px 12px;
+  border: 1px solid var(--sq-outline-variant);
+  border-radius: 12px;
+  background: var(--sq-surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms ease-out, border-color 120ms ease-out;
 }
-.step h3 { font-size: 22px; line-height: 1.3; }
-.step p { color: var(--sq-on-surface-variant); line-height: 1.75; }
+.who__tab:active { transform: scale(0.98); }
+.who__tab:focus-visible { outline: 2px solid var(--sq-on-surface); outline-offset: 2px; }
+.who__tab[aria-selected='true'] { border-color: var(--sq-on-surface); box-shadow: inset 0 0 0 1px var(--sq-on-surface); }
+.who__tab-text { display: flex; flex-direction: column; line-height: 1.35; }
+.who__tab-text strong { font-size: 15px; font-weight: 600; }
+.who__tab-text span { font-size: 13px; color: var(--sq-on-surface-variant); }
+.avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--sq-on-surface);
+}
+.avatar--pop { background: var(--sq-pop-container); }
+.avatar--sky { background: var(--sq-sky-container); }
+.avatar--teal { background: var(--sq-secondary-container); }
+
+.persona { display: grid; gap: 24px; padding: 24px; border-radius: 14px; background: var(--sq-surface); border: 1px solid var(--sq-outline-variant); }
+.persona[hidden] { display: none; }
+.persona__intro { display: flex; flex-direction: column; gap: 12px; }
+.persona__intro > p:not(.persona__meta) { color: var(--sq-on-surface-variant); }
+.persona__meta { font-size: 13px; font-weight: 500; color: var(--sq-on-surface-variant); }
+.persona__quote { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.persona__facts { display: grid; gap: 8px; margin: 4px 0 0; }
+.persona__facts div { display: flex; gap: 12px; font-size: 14px; }
+.persona__facts dt { flex: 0 0 76px; color: var(--sq-on-surface-variant); }
+.persona__facts dd { margin: 0; font-weight: 500; }
+.persona__cols { display: grid; gap: 12px; }
+.persona__col { padding: 20px; border-radius: 12px; background: var(--sq-surface-container-low); }
+.persona__col--fix { background: var(--sq-primary-soft); }
+.persona__col h3 { margin-bottom: 12px; font-size: 15px; }
+.dash li, .check li { position: relative; padding-left: 24px; font-size: 15px; line-height: 1.55; }
+.dash li + li, .check li + li { margin-top: 10px; }
+.dash li::before { content: ''; position: absolute; left: 2px; top: 11px; width: 10px; height: 2px; border-radius: 2px; background: var(--sq-on-surface-variant); }
+.check li::before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: 6px;
+  width: 12px;
+  height: 7px;
+  border-left: 2px solid var(--sq-primary);
+  border-bottom: 2px solid var(--sq-primary);
+  transform: rotate(-45deg);
+}
+/* Without JavaScript every persona shows, one under the other. */
+html:not(.js) .who__tabs { display: none; }
+html:not(.js) .persona[hidden] { display: grid; }
+
+.heard { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+.heard__title { font-size: 18px; }
+.heard__list { display: grid; gap: 1px; border-radius: 14px; overflow: hidden; background: var(--sq-outline-variant); border: 1px solid var(--sq-outline-variant); }
+.heard__list li { display: flex; flex-direction: column; gap: 4px; padding: 20px; background: var(--sq-surface); }
+.heard__list strong { font-size: 15px; font-weight: 600; }
+.heard__list span { font-size: 14px; line-height: 1.55; color: var(--sq-on-surface-variant); }
+
+/* How a sidequest goes: the scrolly story. Dark, so the phone screens glow. */
+.story { background: var(--sq-inverse-surface); color: var(--sq-surface); padding: 80px 0 40px; }
+.story__head { display: flex; flex-direction: column; gap: 12px; }
+.story__lead { max-width: 34rem; font-size: 17px; line-height: 1.65; color: var(--sq-on-inverse-variant); }
+.story__grid { position: relative; }
+
+.story__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding-top: 20px;
+}
+.story__clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--sq-inverse-line);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.story__clock-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--sq-primary-bright); }
+.device--story { position: relative; width: min(210px, 50vw); outline: 1px solid var(--sq-inverse-line); }
+.device--story img { transition: opacity 400ms ease-out; }
+.device--story img:not(:first-child) { position: absolute; inset: 5px; width: calc(100% - 10px); opacity: 0; }
+.device--story img:first-child { opacity: 0; }
+.device--story img.is-on { opacity: 1; }
+.story__dots { display: flex; gap: 6px; }
+.story__dots li { width: 18px; height: 4px; border-radius: 999px; background: var(--sq-inverse-line); transition: background-color 300ms ease-out; }
+.story__dots li.is-on { background: var(--sq-primary-bright); }
+
+.story__beats { position: relative; z-index: 1; margin-top: -100vh; margin-top: -100svh; }
+.beat { display: flex; align-items: flex-end; min-height: 100vh; min-height: 100svh; padding-bottom: 24px; }
+.beat:first-child { padding-top: 60svh; }
+.beat__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 30rem;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--sq-inverse-line);
+  background: var(--sq-inverse-card);
+  opacity: 0.45;
+  transition: opacity 300ms ease-out;
+}
+.beat.is-on .beat__card { opacity: 1; }
+.beat__time { font-size: 13px; font-weight: 600; color: var(--sq-primary-bright); }
+.beat h3 { font-size: 20px; line-height: 1.3; }
+.beat p { line-height: 1.7; }
+.beat__card > p:not(.beat__time):not(.beat__app) { color: var(--sq-on-inverse-variant); }
+.beat__app { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--sq-inverse-line); font-size: 14px; }
+.beat__app span { font-size: 12px; font-weight: 600; color: var(--sq-on-inverse-variant); }
+.beat__cta { align-self: flex-start; margin-top: 8px; }
+@media (max-width: 899px) {
+  .device--story { width: min(180px, 44vw); }
+  .beat__card { gap: 6px; padding: 16px; }
+  .beat h3 { font-size: 18px; }
+  .beat p { font-size: 15px; line-height: 1.6; }
+  .beat__app { font-size: 13px; padding-top: 8px; }
+}
+/* Each beat carries its own screen for when the phone can't follow along (no JavaScript). */
+.beat__shot { display: none; }
+html:not(.js) .story__stage { display: none; }
+html:not(.js) .story__beats { margin-top: 0; }
+html:not(.js) .beat { min-height: 0; padding: 32px 0 0; }
+html:not(.js) .beat__card { opacity: 1; }
+html:not(.js) .beat__shot { display: block; width: 200px; margin-top: 8px; border-radius: 28px; border: 5px solid #000; }
 
 /* Good to know */
 .know { display: grid; gap: 40px; padding-top: 80px; padding-bottom: 80px; }
@@ -148,16 +305,36 @@ a:focus-visible { outline: 2px solid var(--sq-on-surface); outline-offset: 3px; 
   .hero { grid-template-columns: 1.1fr 1fr; padding-top: 64px; }
   .hero h1 { font-size: 56px; }
   .device--front { margin-left: 96px; }
-  .how h2, .know h2 { font-size: 36px; line-height: 1.22; }
-  .step { flex-direction: row; gap: 64px; }
-  .step--flip { flex-direction: row-reverse; }
+  .who h2, .story h2, .know h2 { font-size: 36px; line-height: 1.22; }
+  .who__tabs { grid-template-columns: repeat(3, 1fr); }
+  .persona { padding: 32px; }
+  .persona__cols { grid-template-columns: 1fr 1fr; }
+  .heard__list { grid-template-columns: repeat(2, 1fr); }
+  .persona__quote { font-size: 26px; }
   .know { grid-template-columns: 1fr 1.2fr; }
   .cta__inner { flex-direction: row; align-items: center; justify-content: space-between; }
   .creator__inner { flex-direction: row; align-items: flex-end; justify-content: space-between; }
   .creator__links { justify-content: flex-end; }
 }
 
+/* Wide screens: the phone sits still on the left while the day scrolls on the right. */
+@media (min-width: 900px) {
+  .who__inner { gap: 40px; }
+  .persona { grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: start; }
+  .heard__list { grid-template-columns: repeat(4, 1fr); }
+  .story { padding-bottom: 80px; }
+  .story__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .story__stage { justify-content: center; gap: 16px; padding-top: 0; }
+  .device--story { width: 280px; }
+  .story__beats { margin-top: 0; }
+  .beat, .beat:first-child { align-items: center; min-height: 85vh; padding: 0; }
+  .beat:last-child { min-height: 100vh; }
+  .beat__card { padding: 28px; }
+  .beat h3 { font-size: 26px; }
+  html:not(.js) .story__grid { display: block; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .btn { transition: none; }
-  .btn:active { transform: none; }
+  .btn, .who__tab, .device--story img, .beat__card, .story__dots li { transition: none; }
+  .btn:active, .who__tab:active { transform: none; }
 }
